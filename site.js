@@ -47,6 +47,15 @@
   grids.forEach(g => Array.from(g.children).forEach(k => { k.classList.add('rise-item'); stagger.observe(k); }));
   orderGrids();
 
+  // Footer: "Updated <Month Year>" follows the date the page was last published; the HTML holds the fallback.
+  const updated = document.querySelector('[data-updated]');
+  if (updated) {
+    const published = new Date(document.lastModified);
+    if (!isNaN(published) && published.getFullYear() >= 2026) {
+      updated.textContent = 'Updated ' + published.toLocaleDateString('en-US', { month: 'long' }) + '\u00a0' + published.getFullYear();
+    }
+  }
+
   // Theme: light by default; dark only when the visitor turns it on.
   const themeBtn = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
